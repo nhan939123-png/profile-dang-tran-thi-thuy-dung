@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặng Trần Thị Thuỳ Dung</title>
+    <meta property="og:title" content="Đặng Trần Thị Thuỳ Dung">
+    <meta property="og:description" content="Chào mừng bạn đến với góc nhỏ của mình!">
+    
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'VT323', monospace;
+            font-size: 22px;
+            color: #222;
+            background-color: #1b4332;
+            background-image: 
+                radial-gradient(#2d6a4f 20%, transparent 20%),
+                radial-gradient(#40916c 20%, transparent 20%);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 25px 15px 100px;
+            min-height: 100vh;
+        }
+
+        .music-notice {
+            color: #56cfe1;
+            text-shadow: 2px 2px 0px #000;
+            text-align: center;
+            font-size: 23px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .avatar {
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            background: #caf0f8;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .name {
+            color: #fff;
+            font-size: 36px;
+            text-shadow: 3px 3px 0px #000;
+            text-align: center;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .role-box {
+            background-color: #fff;
+            color: #0077b6;
+            padding: 6px 25px;
+            border-radius: 8px;
+            border: 3px solid #90e0ef;
+            font-size: 24px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 0 #0077b6;
+        }
+
+        .socials {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .socials a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #111;
+            font-weight: bold;
+            border: 2px solid #000;
+            box-shadow: 0 3px 0 #000;
+            transition: 0.15s;
+        }
+
+        .socials a:active {
+            transform: translateY(3px);
+            box-shadow: none;
+        }
+
+        .divider {
+            width: 100%;
+            max-width: 460px;
+            border-top: 3px dotted rgba(255, 255, 255, 0.8);
+            margin: 16px 0;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(6px);
+            width: 100%;
+            max-width: 460px;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            border: 3px solid #fff;
+        }
+
+        .card h2 {
+            color: #023e8a;
+            font-size: 28px;
+            margin-bottom: 12px;
+            border-bottom: 2px dashed #90e0ef;
+            padding-bottom: 4px;
+        }
+
+        .card ul {
+            list-style-position: inside;
+            line-height: 1.5;
+        }
+
+        .card li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-red li {
+            color: #d00000;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            border: 2px solid #222;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .vinyl-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #9d4edd 24%, #111 27%, #222 65%, #000 100%);
+            border: 3px solid #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+            cursor: pointer;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .vinyl-player::after {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: #fff;
+            border-radius: 50%;
+        }
+
+        .spinning {
+            animation: spin 3.5s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body onclick="toggleMusic(true)">
+
+    <div id="vinyl" class="vinyl-player" title="Bật / Tắt nhạc" onclick="event.stopPropagation(); toggleMusic(false);"></div>
+
+    <div class="music-notice" id="notice">
+        Click vào màn hình nếu nhạc không phát tự động 🎵
+    </div>
+
+    <div class="avatar">
+        <svg viewBox="0 0 16 16" width="100%" height="100%" shape-rendering="crispEdges">
+            <rect width="16" height="16" fill="#bde0fe"/>
+            <rect x="4" y="2" width="8" height="3" fill="#3a86ff"/>
+            <rect x="3" y="4" width="10" height="7" fill="#3a86ff"/>
+            <rect x="5" y="5" width="6" height="6" fill="#ffcdb2"/>
+            <rect x="6" y="7" width="1" height="2" fill="#1d3557"/>
+            <rect x="9" y="7" width="1" height="2" fill="#1d3557"/>
+            <rect x="7" y="9" width="2" height="1" fill="#e5989b"/>
+            <rect x="4" y="11" width="8" height="5" fill="#ffffff"/>
+            <rect x="6" y="11" width="4" height="5" fill="#4cc9f0"/>
+        </svg>
+    </div>
+
+    <h1 class="name">ĐẶNG TRẦN THỊ THUỲ DUNG</h1>
+    <div class="role-box">Học sinh / Developer</div>
+
+    <div class="socials">
+        <a href="https://facebook.com" target="_blank">FB</a>
+        <a href="https://discord.com" target="_blank">DC</a>
+        <a href="https://tiktok.com" target="_blank">TT</a>
+        <a href="https://x.com" target="_blank">X</a>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card">
+        <h2>About me:</h2>
+        <ul>
+            <li>Mình là học sinh THPT, đam mê công nghệ và thiết kế web.</li>
+            <li>Trang web này được viết gọn nhẹ chỉ trên 1 file HTML duy nhất.</li>
+            <li>Rất vui được làm quen với mọi người! ✨</li>
+        </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card">
+        <h2>Mục tiêu tương lai:</h2>
+        <ul>
+            <li>Tốt nghiệp và đỗ vào trường đại học mơ ước 🎓</li>
+            <li>Có nguồn thu nhập sớm từ kỹ năng cá nhân 💰</li>
+            <li>Xây dựng được các dự án của riêng mình 🚀</li>
+        </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card">
+        <h2>Kỹ năng cá nhân:</h2>
+        <ul>
+            <li>Nghe / Hiểu / Giải quyết vấn đề 🧠</li>
+            <li>Lập trình HTML, CSS cơ bản 💻</li>
+            <li>Sử dụng thành thạo các công cụ AI 🤖</li>
+            <li>Đọc hiểu tiếng Anh cơ bản</li>
+        </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card">
+        <h2>Dự án / Vai trò hiện tại:</h2>
+        <ul class="highlight-red">
+            <li>Creator @ Trang Web Cá Nhân</li>
+            <li>Member @ Cộng Đồng Game & Code</li>
+            <li>Đang học thêm về thiết kế giao diện Web</li>
+        </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card">
+        <h2>Nhạc Yêu Thích:</h2>
+        <div class="video-wrapper">
+            <iframe src="https://youtube.com" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <script>
+        let audioCtx = null;
+        let isPlaying = false;
+        let timer = null;
+        const notes = [261.63, 329.63, 392.00, 493.88, 392.00, 329.63, 293.66, 349.23, 440.00, 523.25];
+        let step = 0;
+
+        function playTone(freq) {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.45);
+        }
+
+        function toggleMusic(forcePlay = false) {
+            const vinyl = document.getElementById('vinyl');
+            const notice = document.getElementById('notice');
+
+            if (forcePlay && isPlaying) return;
+
+            if (!isPlaying) {
+                isPlaying = true;
+                vinyl.classList.add('spinning');
+                notice.textContent = 'Đang phát nhạc nền Chiptune 🎶 (Bấm đĩa than để tắt)';
+                timer = setInterval(() => {
+                    playTone(notes[step % notes.length]);
+                    step++;
+                }, 400);
+            } else {
+                isPlaying = false;
+                vinyl.classList.remove('spinning');
+                notice.textContent = 'Đã tạm dừng nhạc ⏸️ (Bấm đĩa than để bật lại)';
+                clearInterval(timer);
+            }
+        }
+    </script>
+</body>
